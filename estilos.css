@@ -1,0 +1,158 @@
+/* fondo y letra base */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* la cabecera */
+header {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+/* para poner el formulario y la lista uno al lado del otro */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* forma de las cajas principales */
+section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  width: 45%;
+  min-width: 300px;
+  transition: background-color 0.3s;
+}
+
+/* inputs y selects */
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* box-sizing para que no se desborde */
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* si falla la validacion se pone rojo el borde */
+.input-error {
+  border-color: red;
+}
+
+/* textos de error */
+.error {
+  color: red;
+  font-size: 14px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* botones generales */
+button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin-right: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+/* el boton de actualizar va amarillo */
+#btnActualizar {
+  background-color: #ffc107;
+  color: black;
+}
+
+#btnActualizar:hover {
+  background-color: #e0a800;
+}
+
+/* tarjetas de las peliculas */
+.tarjeta {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  background-color: #fafafa;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* imagenes de las peliculas */
+.img-pelicula {
+  width: 100%;
+  height: 250px; /* alto fijo para que todas midan lo mismo */
+  object-fit: cover; /* sin deformar */
+  border-radius: 5px;
+  margin-bottom: 10px;
+  background-color: #eee; /* gris de fondo por si no cargan */
+}
+
+/* botones chiquitos dentro de la tarjeta */
+.btn-accion {
+  background-color: #007bff;
+  font-size: 12px;
+  padding: 5px 10px;
+  margin-left: 5px;
+}
+
+.btn-eliminar {
+  background-color: #dc3545;
+}
+
+footer {
+  text-align: center;
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* MODO OSCURO */
+/* cambio de colores cuando se activa */
+body.modo-oscuro {
+  background-color: #222;
+  color: #fff;
+}
+
+body.modo-oscuro header {
+  background-color: #111;
+}
+
+body.modo-oscuro section {
+  background-color: #333;
+}
+
+body.modo-oscuro input, 
+body.modo-oscuro select {
+  background-color: #444;
+  color: #fff;
+  border-color: #666;
+}
+
+body.modo-oscuro .tarjeta {
+  background-color: #444;
+  border-color: #555;
+}
+
+body.modo-oscuro footer {
+  background-color: #111;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestion de Peliculas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <h1>Sistema de Gestion de Peliculas</h1>
+    <!-- boton para cambiar a modo oscuro -->
+    <button onclick="cambiarModo()" id="btnModo" style="position:absolute; right:20px; top:20px; background-color:#555;">Modo Nocturno</button>
+  </header>
+
+  <main>
+    <!-- aca va el formulario -->
+    <section id="seccionFormulario">
+      <h2 id="tituloFormulario">Registrar Pelicula</h2>
+      
+      <form id="formPelicula">
+        <!-- campo oculto que guarda el id cuando estoy editando -->
+        <input type="hidden" id="peliculaId">
+        
+        <label>Título:</label>
+        <input type="text" id="titulo" placeholder="Ej: El Padrino">
+        <div id="errorTitulo" class="error"></div>
+
+        <label>Director:</label>
+        <input type="text" id="director" placeholder="Ej: Francis Ford Coppola">
+        <div id="errorDirector" class="error"></div>
+
+        <label>Año:</label>
+        <input type="number" id="anio" placeholder="Ej: 1972">
+        <div id="errorAnio" class="error"></div>
+
+        <label>Categoría:</label>
+        <select id="categoria">
+          <option value="">-- Selecciona una categoría --</option>
+          <option value="Accion">Acción</option>
+          <option value="Comedia">Comedia</option>
+          <option value="Drama">Drama</option>
+          <option value="Terror">Terror</option>
+        </select>
+        <div id="errorCategoria" class="error"></div>
+
+        <!-- campo para poner el link de la imagen -->
+        <label>URL de Imagen (opcional):</label>
+        <input type="text" id="imagen" placeholder="Ej: https://...">
+        <br><br>
+
+        <!-- botones, el de actualizar esta oculto hasta que se edite -->
+        <button type="button" id="btnGuardar" onclick="guardarPelicula()">Guardar</button>
+        <button type="button" id="btnActualizar" onclick="guardarPelicula()" style="display:none;">Actualizar</button>
+        <button type="button" onclick="limpiarFormulario()">Cancelar</button>
+      </form>
+    </section>
+
+    <!-- aca se muestran las peliculas -->
+    <section id="seccionLista">
+      <h2>Lista de Peliculas</h2>
+
+      <!-- buscador que filtra mientras escribes -->
+      <input type="text" id="buscador" placeholder="Buscar por título..." onkeyup="renderizarPeliculas()">
+
+      <!-- filtro por categoria -->
+      <select id="filtroCategoria" onchange="renderizarPeliculas()">
+        <option value="Todas">Todas las categorías</option>
+        <option value="Accion">Acción</option>
+        <option value="Comedia">Comedia</option>
+        <option value="Drama">Drama</option>
+        <option value="Terror">Terror</option>
+      </select>
+
+      <!-- aqui se pintan las tarjetas -->
+      <div id="listaPeliculas"></div>
+      <p id="mensajeVacio" style="display:none;">No hay películas registradas.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Todos los derechos reservados &copy; 2026 - Esteban Alejandro Mora Sierra</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
